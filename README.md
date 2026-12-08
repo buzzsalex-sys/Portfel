@@ -1,0 +1,1 @@
+GitHub Pages static edition. Upload index.html, projects.js, assets/ and .nojekyll to the repository root. Enable Settings → Pages → Deploy from a branch → main → /(root). Demo images are placeholders. Server admin is not included. Edit projects.js to update content.

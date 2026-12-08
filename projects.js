@@ -1,0 +1,2 @@
+// Replace demo entries with real projects. Images are relative to index.html.
+const PROJECTS = [1,2,3,4].map(i=>({id:'demo-'+i,title:{en:'Demo project '+String(i).padStart(2,'0'),ru:'Демо-проект '+String(i).padStart(2,'0')},description:{en:'Placeholder artwork — not a portfolio credit',ru:'Демонстрационная обложка — не реальная работа'},categories:['2D Art','3D Art','UI/UX','Art Direction','AI Art'],cover:'assets/demo'+i+'.webp',gallery:[]}));
