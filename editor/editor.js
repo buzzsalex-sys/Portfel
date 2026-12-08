@@ -2,6 +2,7 @@ const $ = selector => document.querySelector(selector);
 let content;
 let busy = false;
 let dirty = false;
+let exportUrl;
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -15,6 +16,13 @@ function status(message) {
 
 function changed() {
   dirty = true;
+  if (exportUrl) {
+    URL.revokeObjectURL(exportUrl);
+    exportUrl = undefined;
+    $('#file-link').removeAttribute('href');
+    $('#export-text').value = '';
+    $('#export').hidden = true;
+  }
 }
 
 function action(text, handler) {
@@ -207,18 +215,31 @@ $('#download').onclick = () => {
     if (content.projects.some(project => (project.videos || []).some(url => !externalLink(url)))) {
       throw new Error('Ссылки на видео должны начинаться с https://.');
     }
-    const file = new Blob([JSON.stringify(normalized, null, 2)], { type: 'application/json' });
+    const json = JSON.stringify(normalized, null, 2);
+    const file = new Blob([json], { type: 'application/json' });
     if (file.size > 24 * 1024 * 1024) throw new Error('Файл слишком большой для загрузки через GitHub. Уменьши число изображений или используй HTTPS-ссылки в импортируемом файле.');
-    const url = URL.createObjectURL(file);
-    const link = element('a');
-    link.href = url;
-    link.download = 'portfolio.json';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    dirty = false;
-    status('Файл скачан. Загрузи его в GitHub, чтобы опубликовать изменения.');
+    if (exportUrl) URL.revokeObjectURL(exportUrl);
+    exportUrl = URL.createObjectURL(file);
+    $('#file-link').href = exportUrl;
+    $('#export-text').value = json;
+    $('#export').hidden = false;
+    status('Настройки готовы. Можно скачать файл или скопировать его содержимое.');
+    $('#file-link').focus();
   } catch (error) {
     status(error.message);
+  }
+};
+
+$('#copy').onclick = async () => {
+  const field = $('#export-text');
+  try {
+    await navigator.clipboard.writeText(field.value);
+    status('Настройки скопированы.');
+  } catch {
+    $('#manual-copy').open = true;
+    field.focus();
+    field.select();
+    status('Скопируй выделенный текст через Ctrl+C или ⌘C.');
   }
 };
 
