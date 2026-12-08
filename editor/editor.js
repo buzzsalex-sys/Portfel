@@ -66,7 +66,7 @@ async function encodeImage(file) {
   }
 }
 
-function images(parent, title, values, update, multiple = false, fallback = '') {
+function images(parent, title, values, update, multiple = false, fallback = '', coverProject) {
   const wrapper = element('label', title);
   const input = element('input');
   input.type = 'file';
@@ -75,7 +75,7 @@ function images(parent, title, values, update, multiple = false, fallback = '') 
   wrapper.append(input);
   parent.append(wrapper);
   const previews = element('div');
-  previews.className = 'images';
+  previews.className = coverProject ? 'cover-editor' : 'images';
   parent.append(previews);
   function show() {
     previews.replaceChildren();
@@ -84,7 +84,32 @@ function images(parent, title, values, update, multiple = false, fallback = '') 
       const img = element('img');
       img.alt = title;
       img.src = value.startsWith('assets/') ? '../' + value : value;
-      figure.append(img);
+      if (coverProject) {
+        const frame = element('div');
+        const label = element('label');
+        const caption = element('span');
+        const slider = element('input');
+        slider.type = 'range';
+        slider.min = '100';
+        slider.max = '250';
+        slider.step = '1';
+        slider.value = normalizeCoverZoom(coverProject.coverZoom);
+        function updatePreview() {
+          frame.style.setProperty('--cover-scale', slider.valueAsNumber / 100);
+          caption.textContent = 'Масштаб обложки — ' + slider.value + '%';
+        }
+        slider.oninput = () => {
+          coverProject.coverZoom = slider.valueAsNumber;
+          updatePreview();
+          changed();
+        };
+        updatePreview();
+        frame.append(img);
+        label.append(caption, slider);
+        figure.append(frame, label);
+      } else {
+        figure.append(img);
+      }
       if (values.length) figure.append(action('Убрать', () => {
         values.splice(index, 1);
         update(values);
@@ -164,7 +189,10 @@ function renderProjects(openId) {
       categories.append(label);
     }
     details.append(categories);
-    images(details, 'Обложка', project.cover ? [project.cover] : [], values => { project.cover = values[0] || ''; });
+    images(details, 'Обложка', project.cover ? [project.cover] : [], values => {
+      project.cover = values[0] || '';
+      project.coverZoom = 100;
+    }, false, '', project);
     images(details, 'Скриншоты галереи', [...(project.gallery || [])], values => { project.gallery = values; }, true);
     field(details, 'Ссылки на видео MP4 / WebM, по одной на строку', (project.videos || []).join('\n'),
       value => { project.videos = value.split(/\r?\n/).map(line => line.trim()).filter(Boolean); }, true);

@@ -2,6 +2,8 @@ const PROJECT_CATEGORIES = ['Game Projects', '2D Art', '3D Art', 'UI/UX', 'Art D
 const externalLink = value => /^https:\/\/[^\s]+$/i.test(value || '') ? value : '';
 const imagePath = value => /^(?:https:\/\/[^\s]+|assets\/[\w./%-]+|data:image\/(?:webp|png|jpeg);base64,[a-z0-9+/=]+)$/i.test(value || '') ? value : '';
 
+const normalizeCoverZoom = value => Math.min(250, Math.max(100, Math.round(Number(value) || 100)));
+
 function validateContent(data) {
   if (!data || !Array.isArray(data.projects) || !data.profile) {
     throw new Error('В файле нужны разделы profile и projects.');
@@ -25,7 +27,7 @@ function validateContent(data) {
         id: project.id, title: bilingual(project.title), description: bilingual(project.description),
         role: project.role?.ru || project.role?.en ? bilingual(project.role) : undefined,
         categories: PROJECT_CATEGORIES.filter(category => project.categories?.includes(category)),
-        cover: imagePath(project.cover), gallery: (project.gallery || []).map(imagePath).filter(Boolean),
+        cover: imagePath(project.cover), coverZoom: normalizeCoverZoom(project.coverZoom), gallery: (project.gallery || []).map(imagePath).filter(Boolean),
         videos: (project.videos || []).map(externalLink).filter(Boolean),
         previewHue: Number(project.previewHue) || undefined,
       };
