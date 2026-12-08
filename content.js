@@ -35,11 +35,11 @@ function validateContent(data) {
   };
 }
 
-async function loadContent(base, strict = false) {
+async function loadContent(base, strict = false, allowMissing = true) {
   try {
-    const response = await fetch(base + 'portfolio.json', { cache: 'no-cache', signal: AbortSignal.timeout(6000) });
+    const response = await fetch(base + 'portfolio.json', { cache: 'no-store', signal: AbortSignal.timeout(30000) });
     if (response.ok) return validateContent(await response.json());
-    if (response.status !== 404) throw new Error('Сайт не смог загрузить portfolio.json.');
+    if (response.status !== 404 || !allowMissing) throw new Error('Сайт не смог загрузить portfolio.json.');
   } catch (error) {
     if (strict) throw error;
   }
