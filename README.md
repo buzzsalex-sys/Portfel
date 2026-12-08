@@ -1,1 +1,23 @@
-GitHub Pages static edition. Upload index.html, projects.js, assets/ and .nojekyll to the repository root. Enable Settings → Pages → Deploy from a branch → main → /(root). Demo images are placeholders. Server admin is not included. Edit projects.js to update content.
+# Portfel
+
+Статическое портфолио на GitHub Pages.
+
+## Редактор
+
+Открой [редактор портфолио](https://buzzsalex-sys.github.io/Portfel/editor/).
+В нём можно изменить портрет, контакты, ссылку на CV, тексты на русском и
+английском, а также добавить, удалить и переставить проекты. У проектов есть
+категории, обложка, галерея, описание, роль и ссылки на видео.
+
+Нажми «Скачать portfolio.json», загрузи файл в корень репозитория через
+«Загрузить в GitHub» и нажми «Commit changes». Вошедший владелец репозитория
+может публиковать обновления. Публичный сайт подхватит файл после сборки
+GitHub Pages. Для продолжения можно открыть редактор заново или импортировать
+скачанную копию настроек.
+
+Без portfolio.json сайт показывает профиль и проекты из projects.js.
+
+## Локальная проверка
+
+Запусти `python3 -m http.server 8000` из корня репозитория. Главная доступна
+по адресу http://localhost:8000/, редактор — по http://localhost:8000/editor/.
