@@ -152,7 +152,7 @@ function render() {
     field(profile, label, value === true ? '' : value, next => { content.profile[key] = next.trim(); });
   }
   images(profile, 'Портрет', content.profile.portrait ? [content.profile.portrait] : [],
-    values => { content.profile.portrait = values[0] || ''; }, false, 'assets/portrait-full.webp');
+    values => { content.profile.portrait = values[0] || ''; }, false, 'assets/head-turn-00-start.webp');
   renderProjects();
 }
 
