@@ -35,10 +35,10 @@ function stageWheel(){
   if(Date.now()-last>280)move(direction);
  },{passive:false});
 }let gesture=null;const stage=$('#stage');function endDrag(e,cancel=false){if(!gesture||gesture.id!==e.pointerId)return;let g=gesture;gesture=null;let dx=e.clientX-g.x,dt=Math.max(16,performance.now()-g.t);stage.classList.remove('dragging');dragOffset=0;if(g.drag){last=Date.now();if(!cancel&&(Math.abs(dx)>35||Math.abs(dx/dt)>.35)){let n=Math.min(3,Math.max(1,Math.round((Math.abs(dx)+Math.min(180,Math.abs(dx/dt)*80))/(stage.clientWidth*.3))));move(dx<0?n:-n)}else layout()}if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId)}stage.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||!list.length)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),drag:false}});stage.addEventListener('pointermove',e=>{if(!gesture||e.pointerId!==gesture.id)return;let dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;if(!gesture.drag){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){gesture=null;return}if(Math.abs(dx)<9)return;gesture.drag=true;stage.setPointerCapture(e.pointerId);stage.classList.add('dragging')}dragOffset=Math.max(-stage.clientWidth*.5,Math.min(stage.clientWidth*.5,dx*.8));layout()});stage.addEventListener('pointerup',e=>endDrag(e));stage.addEventListener('pointercancel',e=>endDrag(e,true));stage.addEventListener('pointerleave',()=>{if(gesture&&!gesture.drag)gesture=null});stage.addEventListener('click',e=>{if(Date.now()-last<250){e.stopImmediatePropagation();e.preventDefault()}},true);$('#stage').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});window.addEventListener('resize',layout);const heroVideos = {
-  '2D Art': 'assets/hero/2d.mp4',
-  '3D Art': 'assets/hero/3d.mp4',
-  'UI/UX': 'assets/hero/ui-ux.mp4',
-  'Art Direction': 'assets/hero/art-direction.mp4',
+  '2D Art': 'assets/hero/2d.mp4?v=page-background',
+  '3D Art': 'assets/hero/3d.mp4?v=page-background',
+  'UI/UX': 'assets/hero/ui-ux.mp4?v=page-background',
+  'Art Direction': 'assets/hero/art-direction.mp4?v=page-background',
 };
 const heroVideo = $('#hero-video');
 let heroVideoCategory;
