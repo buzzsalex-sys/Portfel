@@ -52,10 +52,13 @@ function translations(parent, label, model, key, multiline = false) {
   parent.append(row);
 }
 
-async function encodeImage(file) {
+async function encodeImage(file, allowTall = false) {
   const bitmap = await createImageBitmap(file);
   try {
-    const scale = Math.min(1, 2048 / Math.max(bitmap.width, bitmap.height));
+    const isTall = allowTall && bitmap.height >= bitmap.width * 2;
+    const scale = isTall
+      ? Math.min(1, 1080 / bitmap.width, 8192 / bitmap.height)
+      : Math.min(1, 2048 / Math.max(bitmap.width, bitmap.height));
     const canvas = element('canvas');
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
@@ -126,7 +129,7 @@ function images(parent, title, values, update, multiple = false, fallback = '', 
     $('#download').disabled = true;
     try {
       const converted = [];
-      for (const file of files) converted.push(await encodeImage(file));
+      for (const file of files) converted.push(await encodeImage(file, multiple));
       values = multiple ? values.concat(converted) : converted;
       update(values);
       changed();
