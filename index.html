@@ -5,6 +5,16 @@
 
 .hero{margin:0 5%}
 
+.stage:not(:focus-visible) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+}
+@media (max-width: 700px) {
+  .stage:not(:focus-visible) {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+  }
+}
 .stage:focus-visible{outline:2px solid #555;outline-offset:-4px}
 .demo-cover{display:block;width:100%;aspect-ratio:16/9;border-radius:13px;background:radial-gradient(ellipse at 25% 15%,hsl(var(--demo-hue) 58% 53%),transparent 65%),linear-gradient(125deg,#22293a,#0d1016);position:relative;overflow:hidden}
 .demo-cover::before,.demo-cover::after{content:'';position:absolute;inset:18% 20%;border:1px solid #fff7;border-radius:16px;transform:rotate(-18deg) skewX(12deg)}
